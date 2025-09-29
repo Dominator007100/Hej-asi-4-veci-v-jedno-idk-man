@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Hearts Dog Shelter - Find Your Perfect Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: #FFD700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #FFD700;
+        }
+
+        .donate-btn {
+            background: #ff6b6b;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #f8f9fa;
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Available Dogs Section */
+        .available-dogs {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .dog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .dog-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .dog-info {
+            padding: 1.5rem;
+        }
+
+        .dog-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .dog-details {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .dog-description {
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+        .dog-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .adopt-btn {
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .adopt-btn:hover {
+            background: #45a049;
+        }
+
+        /* Success Stories */
+        .success-stories {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .story-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-author {
+            font-weight: 600;
+        }
+
+        /* Get Involved Section */
+        .get-involved {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .involvement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .involvement-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .involvement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .involvement-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .involvement-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .involvement-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #FFD700;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .dogs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    Paws & Hearts Shelter
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#dogs">Available Dogs</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#volunteer">Volunteer</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <a href="#donate" class="donate-btn">❤️ Donate Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Find Your Perfect Companion</h1>
+                <p>Every dog deserves a loving home. Help us connect rescued dogs with families who will love them unconditionally.</p>
+                <div class="hero-buttons">
+                    <a href="#dogs" class="btn btn-primary">🐕 Adopt a Dog</a>
+                    <a href="#volunteer" class="btn btn-secondary">🤝 Volunteer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">847</div>
+                    <div class="stat-label">Dogs Rescued This Year</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">652</div>
+                    <div class="stat-label">Happy Adoptions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Dogs Available Now</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Active Volunteers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Dogs Section -->
+    <section class="available-dogs" id="dogs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Available Dogs</h2>
+                <p>Each of these wonderful dogs is looking for their forever home. They've been health-checked, vaccinated, and are ready to bring joy to your family.</p>
+            </div>
+
+            <div class="dogs-grid">
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Max - Golden Retriever" class="dog-image">
+                    <div class="dog-info">
+                        <h3 class="dog-name">Max</h3>
+                        <p class="dog-details">Golden Retriever • 3 years old • Male</p>
+                        <p class="dog-description">Max is a gentle giant who loves playing fetch and cuddling. He's great with kids and other dogs!</p>
+                        <div class="dog-tags">
+                            <span class="tag">Kid Friendly</span>
+                            <span class="tag">House Trained</span>
+                            <span class="tag">Active</span>
+                        </div>
+                        <button class="adopt-btn">Meet Max</button>
+                    </div>
+                </div>
+
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Luna - Border Collie" class="dog-image">
+                    <div class="dog-info">
+                        <h3 class="dog-name">Luna</h3>
+                        <p class="dog-details">Border Collie • 2 years old • Female</p>
+                        <p class="dog-description">Luna is incredibly smart and loves learning new tricks. She needs an active family who can keep up with her energy!</p>
+                        <div class="dog-tags">
+                            <span class="tag">Very Smart</span>
+                            <span class="tag">High Energy</span>
+                            <span class="tag">Loyal</span>
+                        </div>
+                        <button class="adopt-btn">Meet Luna</button>
+                    </div>
+                </div>
+
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Buddy - Mixed Breed" class="dog-image">
+                    <div class="dog-info">
+                        <h3 class="dog-name">Buddy</h3>
+                        <p class="dog-details">Mixed Breed • 5 years old • Male</p>
+                        <p class="dog-description">Buddy is a calm, loving companion who enjoys long walks and quiet evenings. Perfect for a peaceful home.</p>
+                        <div class="dog-tags">
+                            <span class="tag">Calm</span>
+                            <span class="tag">Senior Friendly</span>
+                            <span class="tag">Gentle</span>
+                        </div>
+                        <button class="adopt-btn">Meet Buddy</button>
+                    </div>
+                </div>
+
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bella - Labrador" class="dog-image">
+                    <div class="dog-info">
+                        <h3 class="dog-name">Bella</h3>
+                        <p class="dog-details">Labrador Mix • 1 year old • Female</p>
+                        <p class="dog-description">Bella is a playful puppy who loves everyone she meets. She's eager to learn and full of love to give!</p>
+                        <div class="dog-tags">
+                            <span class="tag">Puppy</span>
+                            <span class="tag">Playful</span>
+                            <span class="tag">Friendly</span>
+                        </div>
+                        <button class="adopt-btn">Meet Bella</button>
+                    </div>
+                </div>
+
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1596492784531-6cb4187f4647?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Charlie - Beagle" class="dog-image">
+                    <div class="dog-info">
+                        <h3 class="dog-name">Charlie</h3>
+                        <p class="dog-details">Beagle • 4 years old • Male</p>
+                        <p class="dog-description">Charlie is a sweet, medium-sized dog who loves sniffing around the yard and following his nose on adventures.</p>
+                        <div class="dog-tags">
+                            <span class="tag">Medium Size</span>
+                            <span class="tag">Curious</span>
+                            <span class="tag">Sweet</span>
+                        </div>
+                        <button class="adopt-btn">Meet Charlie</button>
+                    </div>
+                </div>
+
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Daisy - Pit Bull" class="dog-image">
+                    <div class="dog-info">
+                        <h3 class="dog-name">Daisy</h3>
+                        <p class="dog-details">Pit Bull Mix • 6 years old • Female</p>
+                        <p class="dog-description">Daisy is a gentle soul who just wants to be loved. She's great with careful children and loves belly rubs!</p>
+                        <div class="dog-tags">
+                            <span class="tag">Gentle</span>
+                            <span class="tag">Loving</span>
+                            <span class="tag">Mature</span>
+                        </div>
+                        <button class="adopt-btn">Meet Daisy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-stories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Success Stories</h2>
+                <p>Read about the amazing transformations and happy endings that make our work worthwhile.</p>
+            </div>
+
+            <div class="stories-grid">
+                <div class="story-card">
+                    <p class="story-quote">"We adopted Rocky two years ago, and he's been the perfect addition to our family. He's gentle with our kids and has brought so much joy to our home. Thank you, Paws & Hearts!"</p>
+                    <p class="story-author">- Sarah & Mike Johnson</p>
+                </div>
+
+                <div class="story-card">
+                    <p class="story-quote">"When we first met Coco, she was scared and timid. Now she's the most confident, happy dog you'll ever see. The transformation has been incredible to witness."</p>
+                    <p class="story-author">- Emma Rodriguez</p>
+                </div>
+
+                <div class="story-card">
+                    <p class="story-quote">"As seniors, we weren't sure about adopting, but the team helped us find the perfect calm companion in Oliver. He's made our golden years even brighter."</p>
+                    <p class="story-author">- Robert & Helen Chen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section class="get-involved" id="volunteer">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Involved</h2>
+                <p>There are many ways you can help us save more dogs and find them loving homes.</p>
+            </div>
+
+            <div class="involvement-grid">
+                <div class="involvement-card">
+                    <i class="fas fa-hands-helping involvement-icon"></i>
+                    <h3>Volunteer</h3>
+                    <p>Help with dog walking, feeding, cleaning, and socializing. Even a few hours a week makes a huge difference!</p>
+                    <a href="#" class="btn btn-primary">Sign Up to Volunteer</a>
+                </div>
+
+                <div class="involvement-card">
+                    <i class="fas fa-home involvement-icon"></i>
+                    <h3>Foster</h3>
+                    <p>Provide temporary homes for dogs who need extra care, are too young for adoption, or are recovering.</p>
+                    <a href="#" class="btn btn-primary">Become a Foster</a>
+                </div>
+
+                <div class="involvement-card">
+                    <i class="fas fa-heart involvement-icon"></i>
+                    <h3>Donate</h3>
+                    <p>Your donations help us provide medical care, food, shelter, and everything our dogs need to thrive.</p>
+                    <a href="#" class="btn btn-primary">Donate Now</a>
+                </div>
+
+                <div class="involvement-card">
+                    <i class="fas fa-share-alt involvement-icon"></i>
+                    <h3>Spread the Word</h3>
+                    <p>Share our adoptable dogs on social media and help us reach more potential families!</p>
+                    <a href="#" class="btn btn-primary">Share Our Mission</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Shelter Lane, Loveville, ST 12345</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-DOGS</p>
+                    <p><i class="fas fa-envelope"></i> info@pawsandhearts.org</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#dogs">Available Dogs</a>
+                    <a href="#volunteer">Volunteer</a>
+                    <a href="#">Foster Program</a>
+                    <a href="#">Adoption Process</a>
+                    <a href="#">Success Stories</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Support Us</h3>
+                    <a href="#">Donate</a>
+                    <a href="#">Monthly Giving</a>
+                    <a href="#">Corporate Partnerships</a>
+                    <a href="#">Fundraising Events</a>
+                    <a href="#">Amazon Wish List</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Visit Hours</h3>
+                    <p><strong>Monday - Friday:</strong> 10am - 6pm</p>
+                    <p><strong>Saturday:</strong> 9am - 5pm</p>
+                    <p><strong>Sunday:</strong> 12pm - 4pm</p>
+                    <p><strong>Holidays:</strong> Check our social media for updates</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Paws & Hearts Dog Shelter. All rights reserved. • A 501(c)(3) non-profit organization</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactivity to adopt buttons
+        document.querySelectorAll('.adopt-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const dogName = this.closest('.dog-card').querySelector('.dog-name').textContent;
+                alert(`Thank you for your interest in ${dogName}! In a real website, this would open an adoption application form.`);
+            });
+        });
+
+        // Add hover effects and animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.querySelectorAll('.dog-card, .stat-item, .involvement-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
